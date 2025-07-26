@@ -4,3 +4,24 @@ spring:
     url: jdbc:mysql://localhost:3306/study?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
     username: root
     password: 123456
+  mail:
+    host: smtp.163.com
+    username: 17369499811@163.com
+    password: NLer6xMwZQjVttjq
+    port: 465
+    properties:
+      from: 17369499811@163.com
+      mail:
+          smtp:
+            socketFactory:
+                class: javax.net.ssl.SSLSocketFactory
+  data:
+    redis:
+      database: 0
+      host: localhost
+      port: 6379
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
