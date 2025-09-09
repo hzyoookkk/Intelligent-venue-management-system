@@ -1,0 +1,123 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gymGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0F0F0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D3D3D3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="muscleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF6347;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF4500;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="400" height="300" fill="url(#gymGradient)"/>
+  
+  <!-- 地板 -->
+  <rect x="0" y="250" width="400" height="50" fill="#696969"/>
+  
+  <!-- 健身者 -->
+  <g transform="translate(200,180)">
+    <!-- 身体 -->
+    <ellipse cx="0" cy="0" rx="15" ry="30" fill="#FFE4B5"/>
+    
+    <!-- 头部 -->
+    <circle cx="0" cy="-35" r="12" fill="#FFE4B5"/>
+    
+    <!-- 头发 -->
+    <path d="M -12 -40 Q 0 -48 12 -40 Q 8 -35 0 -38 Q -8 -35 -12 -40" fill="#654321"/>
+    
+    <!-- 健身背心 -->
+    <rect x="-12" y="-20" width="24" height="25" fill="url(#muscleGradient)" rx="3"/>
+    
+    <!-- 肌肉线条 -->
+    <line x1="-8" y1="-15" x2="-8" y2="0" stroke="#8B0000" stroke-width="1"/>
+    <line x1="0" y1="-15" x2="0" y2="0" stroke="#8B0000" stroke-width="1"/>
+    <line x1="8" y1="-15" x2="8" y2="0" stroke="#8B0000" stroke-width="1"/>
+    
+    <!-- 手臂 (举哑铃) -->
+    <g>
+      <!-- 左臂 -->
+      <ellipse cx="-20" cy="-10" rx="15" ry="5" fill="#FFE4B5" transform="rotate(-45)"/>
+      <!-- 左手哑铃 -->
+      <rect x="-35" y="-25" width="8" height="3" fill="#2F4F4F"/>
+      <circle cx="-39" cy="-23.5" r="4" fill="#2F4F4F"/>
+      <circle cx="-31" cy="-23.5" r="4" fill="#2F4F4F"/>
+      
+      <!-- 右臂 -->
+      <ellipse cx="20" cy="-10" rx="15" ry="5" fill="#FFE4B5" transform="rotate(45)"/>
+      <!-- 右手哑铃 -->
+      <rect x="27" y="-25" width="8" height="3" fill="#2F4F4F"/>
+      <circle cx="31" cy="-23.5" r="4" fill="#2F4F4F"/>
+      <circle cx="39" cy="-23.5" r="4" fill="#2F4F4F"/>
+    </g>
+    
+    <!-- 运动短裤 -->
+    <rect x="-10" y="5" width="20" height="20" fill="#000080"/>
+    
+    <!-- 腿部 -->
+    <ellipse cx="-5" cy="35" rx="5" ry="20" fill="#FFE4B5"/>
+    <ellipse cx="5" cy="35" rx="5" ry="20" fill="#FFE4B5"/>
+    
+    <!-- 运动鞋 -->
+    <ellipse cx="-5" cy="60" rx="10" ry="5" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <ellipse cx="5" cy="60" rx="10" ry="5" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+  </g>
+  
+  <!-- 杠铃架 -->
+  <g transform="translate(80,200)">
+    <!-- 支架 -->
+    <rect x="-5" y="0" width="10" height="60" fill="#2F4F4F"/>
+    <rect x="-5" y="0" width="10" height="60" fill="#2F4F4F" transform="translate(40,0)"/>
+    
+    <!-- 杠铃杆 -->
+    <rect x="-10" y="20" width="60" height="4" fill="#696969"/>
+    
+    <!-- 杠铃片 -->
+    <circle cx="-8" cy="22" r="8" fill="#2F4F4F"/>
+    <circle cx="48" cy="22" r="8" fill="#2F4F4F"/>
+    <circle cx="-6" cy="22" r="6" fill="#2F4F4F"/>
+    <circle cx="46" cy="22" r="6" fill="#2F4F4F"/>
+  </g>
+  
+  <!-- 哑铃组 -->
+  <g transform="translate(320,240)">
+    <rect x="0" y="0" width="20" height="3" fill="#2F4F4F"/>
+    <circle cx="-2" cy="1.5" r="5" fill="#2F4F4F"/>
+    <circle cx="22" cy="1.5" r="5" fill="#2F4F4F"/>
+    
+    <rect x="0" y="10" width="15" height="2" fill="#2F4F4F"/>
+    <circle cx="-1" cy="11" r="3" fill="#2F4F4F"/>
+    <circle cx="16" cy="11" r="3" fill="#2F4F4F"/>
+  </g>
+  
+  <!-- 标题 -->
+  <text x="200" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#8B0000">健身课程</text>
+  
+  <!-- 力量线条效果 -->
+  <g stroke="#FF6347" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M 150 120 L 155 115 L 160 125 L 165 110 L 170 130" stroke-dasharray="3,2"/>
+    <path d="M 230 120 L 235 115 L 240 125 L 245 110 L 250 130" stroke-dasharray="3,2"/>
+  </g>
+  
+  <!-- 装饰性齿轮 -->
+  <g transform="translate(60,80)" fill="#696969" opacity="0.7">
+    <circle cx="0" cy="0" r="15"/>
+    <rect x="-2" y="-18" width="4" height="6"/>
+    <rect x="-2" y="12" width="4" height="6"/>
+    <rect x="-18" y="-2" width="6" height="4"/>
+    <rect x="12" y="-2" width="6" height="4"/>
+    <rect x="-13" y="-13" width="4" height="4" transform="rotate(45)"/>
+    <rect x="9" y="-13" width="4" height="4" transform="rotate(45)"/>
+    <rect x="-13" y="9" width="4" height="4" transform="rotate(45)"/>
+    <rect x="9" y="9" width="4" height="4" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="5" fill="#2F4F4F"/>
+  </g>
+  
+  <!-- 汗水效果 -->
+  <g fill="#87CEEB" opacity="0.6">
+    <circle cx="190" cy="140" r="2"/>
+    <circle cx="210" cy="135" r="1.5"/>
+    <circle cx="195" cy="145" r="1"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="yogaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9B59B6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8E44AD;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#yogaGrad)" opacity="0.1"/>
+  
+  <!-- Yoga mat -->
+  <rect x="40" y="120" width="120" height="60" rx="5" fill="#E8DAEF" opacity="0.8"/>
+  
+  <!-- Yoga pose figure -->
+  <g transform="translate(100,100)">
+    <!-- Head -->
+    <circle cx="0" cy="-40" r="10" fill="#F4D03F"/>
+    
+    <!-- Body -->
+    <ellipse cx="0" cy="-20" rx="6" ry="20" fill="#A569BD"/>
+    
+    <!-- Arms in meditation pose -->
+    <ellipse cx="-15" cy="-25" rx="12" ry="3" fill="#F4D03F" transform="rotate(-45)"/>
+    <ellipse cx="15" cy="-25" rx="12" ry="3" fill="#F4D03F" transform="rotate(45)"/>
+    
+    <!-- Legs in lotus position -->
+    <ellipse cx="-8" cy="5" rx="8" ry="15" fill="#F4D03F" transform="rotate(-30)"/>
+    <ellipse cx="8" cy="5" rx="8" ry="15" fill="#F4D03F" transform="rotate(30)"/>
+    
+    <!-- Hands in mudra position -->
+    <circle cx="-12" cy="-15" r="3" fill="#F39C12"/>
+    <circle cx="12" cy="-15" r="3" fill="#F39C12"/>
+  </g>
+  
+  <!-- Meditation aura -->
+  <g stroke="#BB8FCE" stroke-width="2" fill="none" opacity="0.6">
+    <circle cx="100" cy="60" r="35"/>
+    <circle cx="100" cy="60" r="45"/>
+    <circle cx="100" cy="60" r="55"/>
+  </g>
+  
+  <!-- Lotus petals -->
+  <g fill="#E8DAEF" opacity="0.7">
+    <ellipse cx="80" cy="160" rx="8" ry="4" transform="rotate(-30 80 160)"/>
+    <ellipse cx="120" cy="160" rx="8" ry="4" transform="rotate(30 120 160)"/>
+    <ellipse cx="100" cy="170" rx="8" ry="4"/>
+  </g>
+  
+  <!-- Zen symbols -->
+  <g fill="#8E44AD" opacity="0.5">
+    <circle cx="60" cy="40" r="2"/>
+    <circle cx="140" cy="40" r="2"/>
+    <circle cx="60" cy="160" r="2"/>
+    <circle cx="140" cy="160" r="2"/>
+  </g>
+</svg>

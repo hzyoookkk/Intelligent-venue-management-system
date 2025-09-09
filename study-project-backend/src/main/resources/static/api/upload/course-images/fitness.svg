@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="fitnessGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4ECDC4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#fitnessGrad)" opacity="0.1"/>
+  
+  <!-- Dumbbell -->
+  <g transform="translate(100,100)">
+    <!-- Left weight -->
+    <rect x="-60" y="-15" width="20" height="30" rx="5" fill="#2C3E50"/>
+    <rect x="-65" y="-10" width="10" height="20" rx="3" fill="#34495E"/>
+    
+    <!-- Right weight -->
+    <rect x="40" y="-15" width="20" height="30" rx="5" fill="#2C3E50"/>
+    <rect x="55" y="-10" width="10" height="20" rx="3" fill="#34495E"/>
+    
+    <!-- Handle -->
+    <rect x="-40" y="-3" width="80" height="6" rx="3" fill="#7F8C8D"/>
+    
+    <!-- Grip texture -->
+    <line x1="-30" y1="-2" x2="-30" y2="2" stroke="#95A5A6" stroke-width="1"/>
+    <line x1="-20" y1="-2" x2="-20" y2="2" stroke="#95A5A6" stroke-width="1"/>
+    <line x1="-10" y1="-2" x2="-10" y2="2" stroke="#95A5A6" stroke-width="1"/>
+    <line x1="0" y1="-2" x2="0" y2="2" stroke="#95A5A6" stroke-width="1"/>
+    <line x1="10" y1="-2" x2="10" y2="2" stroke="#95A5A6" stroke-width="1"/>
+    <line x1="20" y1="-2" x2="20" y2="2" stroke="#95A5A6" stroke-width="1"/>
+    <line x1="30" y1="-2" x2="30" y2="2" stroke="#95A5A6" stroke-width="1"/>
+  </g>
+  
+  <!-- Muscle/strength icon -->
+  <g transform="translate(100,140)">
+    <path d="M-15,-10 Q-20,-15 -15,-20 Q-10,-25 0,-20 Q10,-25 15,-20 Q20,-15 15,-10 Q10,-5 0,-10 Q-10,-5 -15,-10 Z" fill="#E74C3C" opacity="0.8"/>
+  </g>
+  
+  <!-- Energy lines -->
+  <g stroke="#F39C12" stroke-width="2" opacity="0.6">
+    <line x1="70" y1="60" x2="80" y2="50"/>
+    <line x1="130" y1="60" x2="120" y2="50"/>
+    <line x1="70" y1="140" x2="80" y2="150"/>
+    <line x1="130" y1="140" x2="120" y2="150"/>
+  </g>
+</svg>
