@@ -55,10 +55,12 @@ public class AuthorizeServiceImpl implements AuthorizeService {
         // 首先尝试从会员表中查找
         Member member = memberMapper.findMemberByNameOrEmail(username);
         if(member != null) {
+            // 根据用户名判断是否为管理员
+            String role = "admin".equals(member.getUsername()) ? "ADMIN" : "USER";
             return User
                     .withUsername(member.getUsername())
                     .password(member.getPassword())
-                    .roles("USER")
+                    .roles(role)
                     .build();
         }
         
@@ -66,10 +68,12 @@ public class AuthorizeServiceImpl implements AuthorizeService {
         Account account = mapper.findAccountByNameOrEmail(username);
         if(account == null)
             throw new UsernameNotFoundException("用户名或密码错误");
+        // 根据用户名判断是否为管理员
+        String role = "admin".equals(account.getUsername()) ? "ADMIN" : "USER";
         return User
                 .withUsername(account.getUsername())
                 .password(account.getPassword())
-                .roles("USER")
+                .roles(role)
                 .build();
     }
     @Override

@@ -50,8 +50,8 @@ const router = createRouter({
     }, {
       path: '/admin/level-management',
       name: 'admin-level-management',
-      component: AdminLevelManagement,
-      meta: { requiresAuth: true }
+      component: IndexView,
+      meta: { requiresAuth: true, requiresAdmin: true }
     }, {
       path: '/unified-activities',
       name: 'unified-activity-management',
@@ -67,6 +67,85 @@ const router = createRouter({
       name: 'unified-my-activities',
       component: () => import('@/components/unified/UnifiedMyActivities.vue'),
       meta: { requiresAuth: true }
+    }, {
+      path: '/packages',
+      name: 'package-list',
+      component: () => import('@/components/package/PackageList.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/my-packages',
+      name: 'my-packages',
+      component: () => import('@/components/package/MyPackages.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/admin/package-management',
+      name: 'package-management',
+      component: IndexView,
+      meta: { requiresAuth: true, requiresAdmin: true }
+    }, {
+      path: '/admin/package-usage-management',
+      name: 'package-usage-management',
+      component: IndexView,
+      meta: { requiresAuth: true, requiresAdmin: true }
+    }, {
+      path: '/courts',
+      name: 'court-list',
+      component: () => import('@/components/court/CourtList.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/my-bookings',
+      name: 'booking-management',
+      component: () => import('@/components/court/BookingManagement.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/admin/booking-management',
+      name: 'admin-booking-management',
+      component: () => import('@/components/court/AdminBookingManagement.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true }
+    }, {
+      path: '/courses',
+      name: 'course-list',
+      component: () => import('@/components/course/CourseList.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/courses/:courseId/schedules',
+      name: 'course-schedule-list',
+      component: () => import('@/components/course/CourseScheduleList.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/my-course-enrollments',
+      name: 'my-course-enrollments',
+      component: () => import('@/components/course/MyCourseEnrollments.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/admin/course-management',
+      name: 'course-management',
+      component: IndexView,
+      meta: { requiresAuth: true, requiresAdmin: true },
+      beforeEnter: (to, from, next) => {
+        // 设置activeMenu为course-management
+        next()
+      }
+    }, {
+      path: '/admin/courses/:courseId/schedule-management',
+      name: 'course-schedule-management',
+      component: () => import('@/components/course/CourseScheduleManagement.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true }
+    }, {
+      path: '/debug/network-test',
+      name: 'NetworkTest',
+      component: () => import('@/components/debug/NetworkTest.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/debug/booking-debug',
+      name: 'BookingDebug',
+      component: () => import('@/components/debug/BookingDebug.vue'),
+      meta: { requiresAuth: true }
+    }, {
+      path: '/court-visualization',
+      name: 'court-visualization',
+      component: () => import('@/components/court/CourtVisualization.vue'),
+      meta: { requiresAuth: true }
     }
   ]
 })
@@ -77,8 +156,20 @@ router.beforeEach((to, from, next) => {
     // 检查用户是否已登录
     get('/api/auth/user-info', {}, 
       (data) => {
-        // 用户已登录，允许访问
-        next()
+        // 检查是否需要管理员权限
+        if (to.matched.some(record => record.meta.requiresAdmin)) {
+          if (data.role === 'ADMIN') {
+            // 用户是管理员，允许访问
+            next()
+          } else {
+            // 用户不是管理员，拒绝访问
+            ElMessage.error('权限不足，需要管理员权限')
+            next('/index')
+          }
+        } else {
+          // 普通认证页面，用户已登录，允许访问
+          next()
+        }
       },
       (error) => {
         // 用户未登录，重定向到登录页

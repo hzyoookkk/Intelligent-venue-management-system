@@ -15,9 +15,9 @@ public interface EventEnrollmentMapper {
      * 插入报名记录
      */
     @Insert("INSERT INTO event_enrollments (event_id, memberId, status, enrollment_time, " +
-            "approval_status, create_time, update_time) " +
+            "approval_status, create_time, update_time, points_earned, rating, feedback) " +
             "VALUES (#{eventId}, #{memberId}, #{status}, #{enrollmentTime}, " +
-            "#{approvalStatus}, #{createTime}, #{updateTime})")
+            "#{approvalStatus}, #{createTime}, #{updateTime}, #{pointsEarned}, #{rating}, #{feedback})")
     @Options(useGeneratedKeys = true, keyProperty = "enrollmentId")
     int insertEnrollment(EventEnrollment enrollment);
     
@@ -41,9 +41,19 @@ public interface EventEnrollmentMapper {
     List<EventEnrollment> selectEnrollmentsByEventId(@Param("eventId") Long eventId);
     
     /**
-     * 根据会员ID查询报名记录
+     * 根据会员ID查询报名记录（包含活动信息）
      */
-    @Select("SELECT * FROM event_enrollments WHERE memberId = #{memberId} ORDER BY enrollment_time DESC")
+    @Select("SELECT ee.enrollment_id, ee.event_id, ee.memberId, ee.status, ee.enrollment_time, " +
+            "ee.check_in_time, ee.completion_time, ee.cancellation_time, ee.cancellation_reason, " +
+            "ee.approval_status, ee.approval_time, ee.approval_remarks, ee.create_time, ee.update_time, " +
+            "ee.points_earned, ee.attendance_time, ee.rating, ee.feedback, " +
+            "e.name as eventName, e.event_type as eventType, e.start_time as eventStartTime, " +
+            "e.end_time as eventEndTime, e.location as eventLocation, e.fee as eventFee, " +
+            "e.points_reward as pointsReward, e.description as eventDescription, " +
+            "ee.status as enrollmentStatus " +
+            "FROM event_enrollments ee " +
+            "LEFT JOIN events e ON ee.event_id = e.event_id " +
+            "WHERE ee.memberId = #{memberId} ORDER BY ee.enrollment_time DESC")
     List<EventEnrollment> selectEnrollmentsByMemberId(@Param("memberId") Long memberId);
     
     /**
@@ -214,21 +224,8 @@ public interface EventEnrollmentMapper {
                             @Param("updateTime") LocalDateTime updateTime);
     
     /**
-     * 根据活动ID和会员ID查询报名记录
-     */
-    @Select("SELECT * FROM event_enrollments WHERE event_id = #{eventId} AND memberId = #{memberId}")
-    EventEnrollment selectEnrollmentByActivityAndMember(@Param("eventId") Long eventId, 
-                                                       @Param("memberId") Long memberId);
-    
-    /**
      * 统计会员获得的总积分
      */
     @Select("SELECT COALESCE(SUM(points_earned), 0) FROM event_enrollments WHERE memberId = #{memberId}")
     int sumPointsByMemberId(@Param("memberId") Long memberId);
-    
-    /**
-     * 分页查询所有报名记录
-     */
-    @Select("SELECT * FROM event_enrollments ORDER BY enrollment_time DESC LIMIT #{offset}, #{limit}")
-    List<EventEnrollment> selectAllEnrollmentsByPage(@Param("offset") Integer offset, @Param("limit") Integer limit);
 }

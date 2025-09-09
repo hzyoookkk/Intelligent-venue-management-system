@@ -17,6 +17,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
@@ -28,7 +29,7 @@ import java.io.IOException;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity
+@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfiguration {
     @Resource
     AuthorizeService authorizeService;
@@ -44,6 +45,45 @@ public class SecurityConfiguration {
                             auth.requestMatchers("/api/auth/**").permitAll();
                             auth.requestMatchers("/api/members/register").permitAll();
                             auth.requestMatchers("/api/events").permitAll();
+                            auth.requestMatchers("/api/events/update-statuses").permitAll();
+                            // 课程管理接口需要认证（管理员权限通过@PreAuthorize控制）
+                            // 课程列表查询接口允许访问
+                            auth.requestMatchers(HttpMethod.GET, "/api/courses").permitAll();
+                            // 具体的课程详情接口允许访问（使用数字ID模式）
+                            auth.requestMatchers(HttpMethod.GET, "/api/courses/[0-9]+").permitAll();
+                            auth.requestMatchers(HttpMethod.GET, "/api/courses/[0-9]+/details").permitAll();
+                            auth.requestMatchers(HttpMethod.GET, "/api/courses/popular").permitAll();
+                            auth.requestMatchers(HttpMethod.GET, "/api/courses/schedules").permitAll();
+                            auth.requestMatchers(HttpMethod.GET, "/api/courses/*/schedules").permitAll();
+                            // 课程报名相关接口允许访问
+                            auth.requestMatchers(HttpMethod.GET, "/api/courses/my-enrollments").permitAll();
+                            auth.requestMatchers(HttpMethod.POST, "/api/courses/schedules/*/enroll").permitAll();
+                            // 套餐查询操作允许所有人访问
+                            auth.requestMatchers(HttpMethod.GET, "/api/packages").permitAll();
+                            auth.requestMatchers("/api/packages/on-sale").permitAll();
+                            auth.requestMatchers("/api/packages/by-member-level/**").permitAll();
+                            auth.requestMatchers("/api/packages/by-price-range").permitAll();
+                            auth.requestMatchers(HttpMethod.GET, "/api/packages/*/details").permitAll();
+                            auth.requestMatchers(HttpMethod.GET, "/api/packages/*").permitAll();
+                            // 会员套餐相关接口允许访问
+                            auth.requestMatchers("/api/packages/member/*/available").permitAll();
+                            auth.requestMatchers("/api/packages/*/calculate-price/*").permitAll();
+                            // 套餐管理操作需要认证
+                            auth.requestMatchers(HttpMethod.POST, "/api/packages").authenticated();
+                            auth.requestMatchers(HttpMethod.PUT, "/api/packages/**").authenticated();
+                            auth.requestMatchers(HttpMethod.DELETE, "/api/packages/**").authenticated();
+                            auth.requestMatchers("/api/package-usage/**").authenticated();
+                            auth.requestMatchers("/api/package-purchases/test/**").permitAll();
+                            auth.requestMatchers("/api/package-purchases/**").authenticated();
+                            // 预约相关接口需要认证
+                            auth.requestMatchers("/api/bookings/**").authenticated();
+                            // 可视化接口允许访问
+                            auth.requestMatchers("/api/visualization/**").permitAll();
+                            // 文件上传接口配置
+                            auth.requestMatchers(HttpMethod.POST, "/api/upload/avatar").authenticated();
+                            auth.requestMatchers(HttpMethod.GET, "/api/upload/avatar/**").permitAll();
+                            // 课程图片静态资源允许访问
+                            auth.requestMatchers(HttpMethod.GET, "/api/upload/course-images/**").permitAll();
                             auth.anyRequest().authenticated();
                         })
                         .formLogin(form -> {
@@ -65,6 +105,11 @@ public class SecurityConfiguration {
                         })
                         .userDetailsService(authorizeService)
                         .csrf(AbstractHttpConfigurer::disable)
+                        .sessionManagement(session -> {
+                            session.maximumSessions(-1); // 允许无限制会话
+                            session.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.IF_REQUIRED);
+                            session.sessionFixation().migrateSession(); // 会话固定攻击保护
+                        })
                         .exceptionHandling(exception -> {
                             exception.authenticationEntryPoint(this::onAuthenticationFailure);
                         })
@@ -105,6 +150,13 @@ public class SecurityConfiguration {
     }
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
         response.setCharacterEncoding("utf-8");
+        
+        System.out.println("=== 登录成功处理器调试 ===");
+        System.out.println("Request URI: " + request.getRequestURI());
+        System.out.println("Authentication: " + authentication);
+        System.out.println("Principal: " + (authentication != null ? authentication.getPrincipal() : "null"));
+        System.out.println("Session ID: " + request.getSession().getId());
+        
         if(request.getRequestURI().endsWith("/login"))
             response.getWriter().write(JSONObject.toJSONString(RestBean.success("登录成功")));
         else if(request.getRequestURI().endsWith("/logout"))
@@ -113,6 +165,8 @@ public class SecurityConfiguration {
 
     private void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) throws IOException {
         response.setCharacterEncoding("utf-8");
+        response.setStatus(401);
+        response.setContentType("application/json");
         response.getWriter().write(JSONObject.toJSONString(RestBean.failure(401,exception.getMessage())));
     }
 }

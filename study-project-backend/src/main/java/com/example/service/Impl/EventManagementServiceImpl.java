@@ -294,24 +294,7 @@ public class EventManagementServiceImpl implements EventManagementService {
         return result > 0;
     }
     
-    @Override
-    @Transactional
-    public boolean approveEnrollment(Long enrollmentId, boolean approved, String remarks) {
-        EventEnrollment enrollment = enrollmentMapper.selectEnrollmentById(enrollmentId);
-        if (enrollment == null) {
-            throw new RuntimeException("报名记录不存在");
-        }
-        
-        if (!"pending".equals(enrollment.getApprovalStatus())) {
-            throw new RuntimeException("报名已审核");
-        }
-        
-        String approvalStatus = approved ? "approved" : "rejected";
-        int result = enrollmentMapper.updateApprovalInfo(enrollmentId, approvalStatus, 
-            LocalDateTime.now(), remarks, LocalDateTime.now());
-        
-        return result > 0;
-    }
+
     
     @Override
     public List<EventEnrollment> getEventEnrollments(Long eventId, String status, String approvalStatus, 
@@ -625,76 +608,27 @@ public class EventManagementServiceImpl implements EventManagementService {
     
     @Override
     @Transactional
-    public boolean checkInEvent(Long eventId, Long memberId) {
-        // 根据eventId和memberId查找报名记录
-        EventEnrollment enrollment = enrollmentMapper.selectEnrollmentByActivityAndMember(eventId, memberId);
+    public boolean updateEnrollmentRating(Long enrollmentId, Integer rating, String feedback) {
+        EventEnrollment enrollment = enrollmentMapper.selectEnrollmentById(enrollmentId);
         if (enrollment == null) {
-            throw new RuntimeException("未找到报名记录");
+            throw new RuntimeException("报名记录不存在");
         }
         
-        if (!"enrolled".equals(enrollment.getStatus())) {
-            throw new RuntimeException("报名状态不正确，无法签到");
+        if (!"completed".equals(enrollment.getStatus())) {
+            throw new RuntimeException("只有已完成的活动才能评价");
         }
         
-        // 更新签到时间
-        int result = enrollmentMapper.updateAttendanceTime(enrollment.getEnrollmentId(), LocalDateTime.now(), LocalDateTime.now());
-        if (result > 0) {
-            // 更新状态为已签到
-            enrollmentMapper.updateEnrollmentStatus(enrollment.getEnrollmentId(), "checkedIn", LocalDateTime.now());
-            return true;
-        }
-        return false;
-    }
-    
-    @Override
-    @Transactional
-    public boolean cancelEnrollment(Long eventId, Long memberId, String reason) {
-        // 根据eventId和memberId查找报名记录
-        EventEnrollment enrollment = enrollmentMapper.selectEnrollmentByActivityAndMember(eventId, memberId);
-        if (enrollment == null) {
-            throw new RuntimeException("未找到报名记录");
-        }
-        
-        if ("cancelled".equals(enrollment.getStatus())) {
-            throw new RuntimeException("报名已取消");
-        }
-        
-        int result = enrollmentMapper.updateCancellationInfo(enrollment.getEnrollmentId(), 
-            LocalDateTime.now(), reason, LocalDateTime.now());
-        if (result > 0) {
-            // 更新活动当前报名人数
-            Event event = eventMapper.selectEventById(eventId);
-            if (event != null && event.getCurrentEnrollments() > 0) {
-                eventMapper.updateCurrentEnrollments(eventId, event.getCurrentEnrollments() - 1, LocalDateTime.now());
-            }
-            return true;
-        }
-        return false;
-    }
-    
-    @Override
-    @Transactional
-    public boolean evaluateEvent(Long eventId, Long memberId, Integer rating, String feedback) {
-        // 根据eventId和memberId查找报名记录
-        EventEnrollment enrollment = enrollmentMapper.selectEnrollmentByActivityAndMember(eventId, memberId);
-        if (enrollment == null) {
-            throw new RuntimeException("未找到报名记录");
-        }
-        
-        if (!"checkedIn".equals(enrollment.getStatus()) && !"completed".equals(enrollment.getStatus())) {
-            throw new RuntimeException("只有已签到或已完成的活动才能评价");
-        }
-        
-        // 更新评分和反馈
-        int result = enrollmentMapper.updateRatingAndFeedback(enrollment.getEnrollmentId(), rating, feedback, LocalDateTime.now());
+        int result = enrollmentMapper.updateRatingAndFeedback(enrollmentId, rating, feedback, LocalDateTime.now());
         return result > 0;
     }
+    
+
     
     @Override
     @Transactional
     public boolean awardPoints(Long eventId, Long memberId, Integer points) {
         // 根据eventId和memberId查找报名记录
-        EventEnrollment enrollment = enrollmentMapper.selectEnrollmentByActivityAndMember(eventId, memberId);
+        EventEnrollment enrollment = enrollmentMapper.selectEnrollmentByEventAndMember(eventId, memberId);
         if (enrollment == null) {
             throw new RuntimeException("未找到报名记录");
         }

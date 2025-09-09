@@ -1,16 +1,37 @@
 import axios from "axios";
 import {ElMessage} from "element-plus";
 
+// 设置axios默认配置
+axios.defaults.baseURL = 'http://localhost:8080';
+
 const defaultError =() => ElMessage.error('发生了一些错误，请联系管理员');
 const defaultFailure = (message) => ElMessage.warning( message);
 function post(url, data,success,failure=defaultFailure,error=defaultError) {
-  return axios.post(url, data,{
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded"
-      },
+  const headers = {};
+  let requestData = data;
+  
+  // 如果数据是FormData，让浏览器自动设置Content-Type
+  if (data instanceof FormData) {
+    // FormData会自动设置正确的Content-Type
+    requestData = data;
+  } else if (data instanceof URLSearchParams) {
+    // 对于URLSearchParams，使用form格式
+    headers["Content-Type"] = "application/x-www-form-urlencoded";
+    requestData = data;
+  } else if (typeof data === 'object' && data !== null) {
+    // 对于普通对象，使用JSON格式
+    headers["Content-Type"] = "application/json";
+    requestData = data;
+  } else {
+    // 对于其他类型，使用form格式
+    headers["Content-Type"] = "application/x-www-form-urlencoded";
+  }
+  
+  return axios.post(url, requestData,{
+      headers: headers,
       withCredentials: true
   }).then(({data}) => {
-      if(data.data !== undefined)
+      if(data.success !== false && data.data !== undefined)
           success(data.data,data.status);
       else
           failure(data.message,data.status);
@@ -39,7 +60,7 @@ function get(url, params, success, failure=defaultFailure, error=defaultError) {
         params: params,
         withCredentials: true
     }).then(({data}) => {
-        if(data.data !== undefined)
+        if(data.success !== false && data.data !== undefined)
             success(data.data,data.status);
         else
             failure(data.message,data.status);
@@ -66,7 +87,7 @@ function put(url, data, success, failure=defaultFailure, error=defaultError) {
         headers: headers,
         withCredentials: true
     }).then(({data}) => {
-        if(data.data !== undefined)
+        if(data.success !== false && data.data !== undefined)
             success(data.data, data.status);
         else
             failure(data.message, data.status);
@@ -86,7 +107,7 @@ function del(url, success, failure=defaultFailure, error=defaultError) {
     return axios.delete(url, {
         withCredentials: true
     }).then(({data}) => {
-        if(data.data !== undefined)
+        if(data.success !== false && data.data !== undefined)
             success(data.data, data.status);
         else
             failure(data.message, data.status);

@@ -98,9 +98,11 @@ public interface EventManagementService {
     boolean completeEvent(Long enrollmentId);
     
     /**
-     * 审核报名
+     * 更新报名评价
      */
-    boolean approveEnrollment(Long enrollmentId, boolean approved, String remarks);
+    boolean updateEnrollmentRating(Long enrollmentId, Integer rating, String feedback);
+    
+    // 审核相关功能已移除
     
     /**
      * 获取活动报名列表
@@ -253,21 +255,6 @@ public interface EventManagementService {
      * 更新活动状态
      */
     boolean updateEventStatus(Long eventId, String status);
-    
-    /**
-     * 活动签到（重载方法，支持Activity模块的参数格式）
-     */
-    boolean checkInEvent(Long eventId, Long memberId);
-    
-    /**
-     * 取消报名（重载方法，支持Activity模块的参数格式）
-     */
-    boolean cancelEnrollment(Long eventId, Long memberId, String reason);
-    
-    /**
-     * 活动评价（Activity模块兼容接口）
-     */
-    boolean evaluateEvent(Long eventId, Long memberId, Integer rating, String feedback);
     
     /**
      * 发放积分

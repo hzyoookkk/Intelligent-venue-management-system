@@ -55,10 +55,9 @@ public class AuthorizeController {
     public RestBean<String> registerUser(@Pattern (regexp = EMAIL_REGEX) @RequestParam("email") String email,
                                      @Pattern(regexp = USERNAME_REGEX) @Length (min = 2, max = 8) @RequestParam("username") String username,
                                      @RequestParam("password") @Length (min = 6, max = 16) String password,
-                                     @Pattern(regexp = "^1[3-9]\\d{9}$") @RequestParam("phone") String phone,
                                      @RequestParam("code") @Length (min = 6, max = 6)  String code,
                                      HttpSession session){
-        String s = authorizeService.validateAndRegister(email, username, password, phone, code,session.getId());
+        String s = authorizeService.validateAndRegister(email, username, password, null, code,session.getId());
         if(s ==  null)
             return RestBean.success("注册成功");
         else
@@ -133,10 +132,18 @@ public class AuthorizeController {
      * 获取当前登录用户的基本信息
      */
     @GetMapping("/user-info")
-    public RestBean<Object> getCurrentUserInfo(Principal principal) {
+    public RestBean<Object> getCurrentUserInfo(Principal principal, HttpSession session) {
+        System.out.println("=== 用户信息请求调试 ===");
+        System.out.println("Principal: " + principal);
+        System.out.println("Session ID: " + (session != null ? session.getId() : "null"));
+        System.out.println("Session isNew: " + (session != null ? session.isNew() : "null"));
+        
         if (principal == null) {
+            System.out.println("Principal为null，返回未登录");
             return RestBean.failure(401, "未登录");
         }
+        
+        System.out.println("Principal name: " + principal.getName());
         
         Map<String, Object> userInfo = new HashMap<>();
         
@@ -145,16 +152,24 @@ public class AuthorizeController {
         if (member != null) {
             userInfo.put("username", member.getUsername());
             userInfo.put("email", member.getEmail());
+            userInfo.put("memberId", member.getMemberId());
             userInfo.put("isMember", true);
             userInfo.put("level", member.getLevel());
             userInfo.put("points", member.getPoints());
+            // 添加角色信息
+            String role = "admin".equals(member.getUsername()) ? "ADMIN" : "USER";
+            userInfo.put("role", role);
         } else {
             // 如果不是会员，从原账户表获取信息
             Account account = userMapper.findAccountByNameOrEmail(principal.getName());
             if (account != null) {
                 userInfo.put("username", account.getUsername());
                 userInfo.put("email", account.getEmail());
+                userInfo.put("memberId", account.getId()); // 使用账户ID作为memberId
                 userInfo.put("isMember", false);
+                // 添加角色信息
+                String role = "admin".equals(account.getUsername()) ? "ADMIN" : "USER";
+                userInfo.put("role", role);
             } else {
                 return RestBean.failure(404, "用户信息不存在");
             }

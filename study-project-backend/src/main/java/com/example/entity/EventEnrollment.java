@@ -105,6 +105,42 @@ public class EventEnrollment {
      */
     private String feedback;
     
+    // 以下字段用于JOIN查询events表时获取活动信息
+    /**
+     * 活动名称（JOIN查询字段）
+     */
+    private String eventName;
+    
+    /**
+     * 活动描述（JOIN查询字段）
+     */
+    private String eventDescription;
+    
+    /**
+     * 活动地点（JOIN查询字段）
+     */
+    private String eventLocation;
+    
+    /**
+     * 活动开始时间（JOIN查询字段）
+     */
+    private LocalDateTime eventStartTime;
+    
+    /**
+     * 活动结束时间（JOIN查询字段）
+     */
+    private LocalDateTime eventEndTime;
+    
+    /**
+     * 活动费用（JOIN查询字段）
+     */
+    private java.math.BigDecimal eventFee;
+    
+    /**
+     * 活动类型（JOIN查询字段）
+     */
+    private String eventType;
+    
     /**
      * 构造函数 - 会员报名活动
      */
@@ -116,18 +152,24 @@ public class EventEnrollment {
         this.enrollmentTime = LocalDateTime.now();
         this.createTime = LocalDateTime.now();
         this.updateTime = LocalDateTime.now();
+        this.pointsEarned = 0; // 默认积分为0
+        this.rating = null; // 默认评分为空
+        this.feedback = null; // 默认反馈为空
     }
     
     /**
-     * 构造函数 - 需要审核的报名
+     * 构造函数 - 需要审核的报名（已移除审核功能，直接通过）
      */
     public EventEnrollment(Long eventId, Long memberId, boolean requiresApproval) {
         this.eventId = eventId;
         this.memberId = memberId;
         this.status = "enrolled";
-        this.approvalStatus = requiresApproval ? "pending" : "approved";
+        this.approvalStatus = "approved"; // 直接通过，不再需要审核
         this.enrollmentTime = LocalDateTime.now();
         this.createTime = LocalDateTime.now();
         this.updateTime = LocalDateTime.now();
+        this.pointsEarned = 0; // 默认积分为0
+        this.rating = null; // 默认评分为空
+        this.feedback = null; // 默认反馈为空
     }
 }
